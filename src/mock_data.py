@@ -1,0 +1,26 @@
+import json
+from typing import List, Dict
+from pathlib import Path
+
+def load_vacancies_from_json(file_path: str = "hh_vacancies_sample.json") -> List[Dict]:
+    """Загружает тестовые вакансии из JSON-файла"""
+    json_path = Path(__file__).parent.parent / file_path
+    with open(json_path, 'r', encoding='utf-8') as f:
+        data = json.load(f)
+    return data.get('items', [])
+
+def get_mock_employers() -> List[Dict]:
+    """Извлекает уникальных работодателей из тестовых вакансий"""
+    vacancies = load_vacancies_from_json()
+    employers_dict = {}
+    for vac in vacancies:
+        emp = vac.get('employer', {})
+        emp_id = emp.get('id')
+        if emp_id and emp_id not in employers_dict:
+            employers_dict[emp_id] = {
+                'employer_id': int(emp_id),
+                'name': emp.get('name', ''),
+                'url': emp.get('alternate_url', ''),
+                'open_vacancies': 0
+            }
+    return list(employers_dict.values())
