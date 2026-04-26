@@ -1,6 +1,13 @@
+"""
+Точка входа для приложения.
+Запускает анализ данных из базы PostgreSQL.
+"""
+
 from src.db_manager import DBManager
 
+
 def main():
+    """Основная функция: выводит аналитику по вакансиям."""
     db = DBManager()
 
     print("1️⃣  Компании и количество вакансий:")
@@ -24,6 +31,7 @@ def main():
 
     db.close()
     print("\n✅ Готово!")
+
 
 if __name__ == "__main__":
     main()

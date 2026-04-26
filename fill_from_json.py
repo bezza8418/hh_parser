@@ -1,9 +1,16 @@
+"""
+Скрипт для заполнения базы данных тестовыми данными из JSON-файла.
+Запускается один раз для первичного наполнения БД.
+"""
+
 from src.db_creator import create_tables
 from src.mock_data import get_mock_employers, load_vacancies_from_json
 import psycopg2
 from src.config import Config
 
+
 def fill_employers_from_mock():
+    """Заполняет таблицу employers данными из JSON-файла."""
     conn = psycopg2.connect(
         dbname=Config.DB_NAME,
         user=Config.DB_USER,
@@ -24,7 +31,9 @@ def fill_employers_from_mock():
     conn.close()
     print(f"✅ Добавлено {len(employers)} работодателей")
 
+
 def fill_vacancies_from_mock():
+    """Заполняет таблицу vacancies данными из JSON-файла."""
     conn = psycopg2.connect(
         dbname=Config.DB_NAME,
         user=Config.DB_USER,
@@ -53,6 +62,7 @@ def fill_vacancies_from_mock():
     cur.close()
     conn.close()
     print(f"✅ Добавлено {count} вакансий")
+
 
 if __name__ == "__main__":
     create_tables()
