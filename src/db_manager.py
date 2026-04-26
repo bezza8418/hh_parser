@@ -1,6 +1,9 @@
-import psycopg2
 from typing import List, Tuple
+
+import psycopg2
+
 from src.config import Config
+
 
 class DBManager:
     def __init__(self):
@@ -9,14 +12,14 @@ class DBManager:
             user=Config.DB_USER,
             password=Config.DB_PASSWORD,
             host=Config.DB_HOST,
-            port=Config.DB_PORT
+            port=Config.DB_PORT,
         )
         self._cur = None
 
     def _get_cursor(self):
         """Возвращает новый курсор. Переподключается, если соединение закрыто."""
         try:
-            if hasattr(self, '_cur') and self._cur:
+            if hasattr(self, "_cur") and self._cur:
                 self._cur.close()
             # Проверяем, живо ли соединение
             if self.conn.closed:
@@ -25,7 +28,7 @@ class DBManager:
                     user=Config.DB_USER,
                     password=Config.DB_PASSWORD,
                     host=Config.DB_HOST,
-                    port=Config.DB_PORT
+                    port=Config.DB_PORT,
                 )
             self._cur = self.conn.cursor()
             return self._cur
@@ -34,7 +37,7 @@ class DBManager:
             raise
 
     def close(self):
-        if hasattr(self, '_cur') and self._cur:
+        if hasattr(self, "_cur") and self._cur:
             self._cur.close()
         if not self.conn.closed:
             self.conn.close()
@@ -81,7 +84,8 @@ class DBManager:
         """Возвращает список вакансий с зарплатой выше средней"""
         avg = self.get_avg_salary()
         cur = self._get_cursor()
-        cur.execute("""
+        cur.execute(
+            """
             SELECT e.name AS company_name,
                    v.name AS vacancy_name,
                    v.salary_from,
@@ -92,13 +96,16 @@ class DBManager:
             JOIN employers e ON v.employer_id = e.employer_id
             WHERE (v.salary_from + v.salary_to) / 2.0 > %s
             ORDER BY (v.salary_from + v.salary_to) / 2.0 DESC
-        """, (avg,))
+        """,
+            (avg,),
+        )
         return cur.fetchall()
 
     def get_vacancies_with_keyword(self, keyword: str) -> List[Tuple]:
         """Возвращает список вакансий, в названии которых содержится ключевое слово"""
         cur = self._get_cursor()
-        cur.execute("""
+        cur.execute(
+            """
             SELECT e.name AS company_name,
                    v.name AS vacancy_name,
                    v.salary_from,
@@ -109,5 +116,7 @@ class DBManager:
             JOIN employers e ON v.employer_id = e.employer_id
             WHERE v.name ILIKE %s
             ORDER BY v.name
-        """, (f'%{keyword}%',))
+        """,
+            (f"%{keyword}%",),
+        )
         return cur.fetchall()

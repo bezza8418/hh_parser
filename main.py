@@ -1,16 +1,6 @@
 from src.db_manager import DBManager
-from src.db_creator import create_tables, fill_employers, fill_vacancies
 
 def main():
-    employer_ids = ["1740", "3529", "2180", "39305", "1455",
-                    "80", "78638", "3029", "87021", "32476"]
-
-    print("🔧 Загрузка данных...")
-    create_tables()
-    fill_employers(employer_ids)
-    fill_vacancies(employer_ids)
-    print("✅ Данные загружены\n")
-
     db = DBManager()
 
     print("1️⃣  Компании и количество вакансий:")
