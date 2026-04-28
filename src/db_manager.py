@@ -1,18 +1,21 @@
-import psycopg2
 from typing import List, Tuple
+
+import psycopg2
+
 from src.config import Config
+
 
 class DBManager:
     """Класс для работы с базой данных и получения аналитики по вакансиям."""
 
-    def __init__(self):
+    def __init__(self) -> None:
         """Инициализирует подключение к базе данных."""
         self.conn = psycopg2.connect(
             dbname=Config.DB_NAME,
             user=Config.DB_USER,
             password=Config.DB_PASSWORD,
             host=Config.DB_HOST,
-            port=Config.DB_PORT
+            port=Config.DB_PORT,
         )
         self._cur = None
 
@@ -22,7 +25,7 @@ class DBManager:
         При необходимости переподключается, если соединение было закрыто.
         """
         try:
-            if hasattr(self, '_cur') and self._cur:
+            if hasattr(self, "_cur") and self._cur:
                 self._cur.close()
             if self.conn.closed:
                 self.conn = psycopg2.connect(
@@ -30,7 +33,7 @@ class DBManager:
                     user=Config.DB_USER,
                     password=Config.DB_PASSWORD,
                     host=Config.DB_HOST,
-                    port=Config.DB_PORT
+                    port=Config.DB_PORT,
                 )
             self._cur = self.conn.cursor()
             return self._cur
@@ -38,9 +41,9 @@ class DBManager:
             print(f"Ошибка при создании курсора: {e}")
             raise
 
-    def close(self):
+    def close(self) -> None:
         """Закрывает курсор и соединение с базой данных."""
-        if hasattr(self, '_cur') and self._cur:
+        if hasattr(self, "_cur") and self._cur:
             self._cur.close()
         if not self.conn.closed:
             self.conn.close()
@@ -110,7 +113,8 @@ class DBManager:
         """
         avg = self.get_avg_salary()
         cur = self._get_cursor()
-        cur.execute("""
+        cur.execute(
+            """
             SELECT e.name AS company_name,
                    v.name AS vacancy_name,
                    v.salary_from,
@@ -121,7 +125,9 @@ class DBManager:
             JOIN employers e ON v.employer_id = e.employer_id
             WHERE (v.salary_from + v.salary_to) / 2.0 > %s
             ORDER BY (v.salary_from + v.salary_to) / 2.0 DESC
-        """, (avg,))
+        """,
+            (avg,),
+        )
         return cur.fetchall()
 
     def get_vacancies_with_keyword(self, keyword: str) -> List[Tuple]:
@@ -135,7 +141,8 @@ class DBManager:
             List[Tuple]: Список вакансий, содержащих ключевое слово в названии
         """
         cur = self._get_cursor()
-        cur.execute("""
+        cur.execute(
+            """
             SELECT e.name AS company_name,
                    v.name AS vacancy_name,
                    v.salary_from,
@@ -146,5 +153,7 @@ class DBManager:
             JOIN employers e ON v.employer_id = e.employer_id
             WHERE v.name ILIKE %s
             ORDER BY v.name
-        """, (f'%{keyword}%',))
+        """,
+            (f"%{keyword}%",),
+        )
         return cur.fetchall()

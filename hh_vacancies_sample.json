@@ -1099,7 +1099,58 @@
         "id": "office",
         "name": "Формат работы"
       }
+    },
+    {
+      "id": "10000026",
+      "name": "Backend разработчик",
+      "employer": {
+        "id": "1006",
+        "name": "Wildberries",
+        "alternate_url": "https://hh.ru/employer/1006"
+      },
+      "salary": { "from": 150000, "to": 250000, "currency": "RUR" }
+    },
+    {
+      "id": "10000027",
+      "name": "Data Scientist",
+      "employer": {
+        "id": "1007",
+        "name": "Avito",
+        "alternate_url": "https://hh.ru/employer/1007"
+      },
+      "salary": { "from": 200000, "to": 350000, "currency": "RUR" }
+    },
+    {
+      "id": "10000028",
+      "name": "Team Lead",
+      "employer": {
+        "id": "1008",
+        "name": "Ozon",
+        "alternate_url": "https://hh.ru/employer/1008"
+      },
+      "salary": { "from": 300000, "to": 450000, "currency": "RUR" }
+    },
+    {
+      "id": "10000029",
+      "name": "Python Developer",
+      "employer": {
+        "id": "1009",
+        "name": "2ГИС",
+        "alternate_url": "https://hh.ru/employer/1009"
+      },
+      "salary": { "from": 180000, "to": 280000, "currency": "RUR" }
+    },
+    {
+      "id": "10000030",
+      "name": "Junior Python Developer",
+      "employer": {
+        "id": "1010",
+        "name": "МТС",
+        "alternate_url": "https://hh.ru/employer/1010"
+      },
+      "salary": { "from": 90000, "to": 130000, "currency": "RUR" }
     }
+
   ],
   "found": 25,
   "pages": 1,
